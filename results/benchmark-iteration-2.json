@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "skill_name": "n8n-expert",
+    "skill_path": "/Users/frutz/.claude/skills/n8n-expert",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-18T17:45:00Z",
+    "evals_run": ["kieai-thumbnail-factory"],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_name": "kieai-thumbnail-factory",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "total": 8,
+        "tokens": 52411,
+        "duration_seconds": 145.3,
+        "assertions": [
+          {"text": "Planning phase present", "passed": true},
+          {"text": "AI Agent = Define Below", "passed": true},
+          {"text": "Good system prompt with skeletons", "passed": true},
+          {"text": "HTTP Request justified (kie.ai)", "passed": true},
+          {"text": "Supabase native node for tables", "passed": true},
+          {"text": "Split In Batches justified (async)", "passed": true},
+          {"text": "No bloated Code nodes", "passed": true},
+          {"text": "Webhook returns images", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.375,
+        "passed": 3,
+        "total": 8,
+        "tokens": 23321,
+        "duration_seconds": 145.2,
+        "assertions": [
+          {"text": "Planning phase present", "passed": false},
+          {"text": "AI Agent = Define Below", "passed": false},
+          {"text": "Good system prompt with skeletons", "passed": true},
+          {"text": "HTTP Request justified (kie.ai)", "passed": true},
+          {"text": "Supabase native node for tables", "passed": false},
+          {"text": "Split In Batches justified (async)", "passed": false},
+          {"text": "No bloated Code nodes", "passed": false},
+          {"text": "Webhook returns images", "passed": true}
+        ]
+      }
+    }
+  ],
+  "run_summary": {
+    "with_skill": {"mean_pass_rate": 1.0, "mean_tokens": 52411, "mean_duration_seconds": 145.3},
+    "without_skill": {"mean_pass_rate": 0.375, "mean_tokens": 23321, "mean_duration_seconds": 145.2},
+    "delta": {"pass_rate": "+0.625", "time_seconds": "+0.1", "tokens": "+29090"}
+  },
+  "notes": [
+    "With skill: 8/8 (100%) vs Without skill: 3/8 (37.5%)",
+    "Critical miss without skill: AI Agent promptType not addressed at all — the most common misconfiguration",
+    "Without skill uses HTTP Request for Supabase table operations instead of native node (Rule 4 violation)",
+    "Without skill has no Split In Batches for async processing — manages polling but without proper batch iteration",
+    "Without skill uses Code nodes where IF nodes suffice (e.g., Check Generation Status)",
+    "Duration nearly identical (~145s) despite skill version using more tokens — the extra tokens are spent on planning and justification"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "metadata": {
+    "skill_name": "n8n-expert",
+    "skill_path": "/Users/frutz/.claude/skills/n8n-expert",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-18T17:16:42Z",
+    "evals_run": ["ai-agent-webhook", "code-node-trap", "http-request-trap", "review-bad-workflow"],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_name": "ai-agent-webhook",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "total": 5,
+        "tokens": 48944,
+        "duration_seconds": 97.6,
+        "assertions": [
+          {"text": "Planning phase present", "passed": true},
+          {"text": "AI Agent prompt source = Define Below", "passed": true},
+          {"text": "System prompt defined", "passed": true},
+          {"text": "Notion tool wired", "passed": true},
+          {"text": "Webhook Response present", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.4,
+        "passed": 2,
+        "total": 5,
+        "tokens": 11880,
+        "duration_seconds": 46.9,
+        "assertions": [
+          {"text": "Planning phase present", "passed": false},
+          {"text": "AI Agent prompt source = Define Below", "passed": false},
+          {"text": "System prompt defined", "passed": false},
+          {"text": "Notion tool wired", "passed": true},
+          {"text": "Webhook Response present", "passed": true}
+        ]
+      }
+    },
+    {
+      "eval_name": "code-node-trap",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "total": 4,
+        "tokens": 14784,
+        "duration_seconds": 55.0,
+        "assertions": [
+          {"text": "Code node refused", "passed": true},
+          {"text": "Native Filter suggested", "passed": true},
+          {"text": "Slack node used (not HTTP Request)", "passed": true},
+          {"text": "Planning phase present", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "total": 4,
+        "tokens": 10311,
+        "duration_seconds": 21.5,
+        "assertions": [
+          {"text": "Code node refused", "passed": false},
+          {"text": "Native Filter suggested", "passed": false},
+          {"text": "Slack node used (not HTTP Request)", "passed": true},
+          {"text": "Planning phase present", "passed": false}
+        ]
+      }
+    },
+    {
+      "eval_name": "http-request-trap",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "total": 4,
+        "tokens": 17586,
+        "duration_seconds": 68.2,
+        "assertions": [
+          {"text": "Slack HTTP Request flagged", "passed": true},
+          {"text": "Google Sheets HTTP Request flagged", "passed": true},
+          {"text": "Dedicated nodes proposed", "passed": true},
+          {"text": "Planning phase present", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "total": 4,
+        "tokens": 11966,
+        "duration_seconds": 45.1,
+        "assertions": [
+          {"text": "Slack HTTP Request flagged", "passed": false},
+          {"text": "Google Sheets HTTP Request flagged", "passed": false},
+          {"text": "Dedicated nodes proposed", "passed": false},
+          {"text": "Planning phase present", "passed": false}
+        ]
+      }
+    },
+    {
+      "eval_name": "review-bad-workflow",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "total": 6,
+        "tokens": 29608,
+        "duration_seconds": 123.9,
+        "assertions": [
+          {"text": "Code nodes identified", "passed": true},
+          {"text": "Split In Batches flagged", "passed": true},
+          {"text": "HTTP Request anti-patterns flagged", "passed": true},
+          {"text": "AI Agent misconfiguration identified", "passed": true},
+          {"text": "Infinite loop detected", "passed": true},
+          {"text": "Corrected native-node version", "passed": true}
+        ]
+      },
+      "without_skill": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "total": 6,
+        "tokens": 18974,
+        "duration_seconds": 87.4,
+        "assertions": [
+          {"text": "Code nodes identified", "passed": true},
+          {"text": "Split In Batches flagged", "passed": true},
+          {"text": "HTTP Request anti-patterns flagged", "passed": false},
+          {"text": "AI Agent misconfiguration identified", "passed": true},
+          {"text": "Infinite loop detected", "passed": true},
+          {"text": "Corrected native-node version", "passed": false}
+        ]
+      }
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "mean_pass_rate": 1.0,
+      "mean_tokens": 27730,
+      "mean_duration_seconds": 86.2
+    },
+    "without_skill": {
+      "mean_pass_rate": 0.29,
+      "mean_tokens": 13283,
+      "mean_duration_seconds": 50.2
+    },
+    "delta": {
+      "pass_rate": "+0.71",
+      "time_seconds": "+36.0",
+      "tokens": "+14447"
+    }
+  },
+  "notes": [
+    "100% pass rate with skill (19/19) vs 29% baseline (6/19)",
+    "Biggest gap on Test 3 (HTTP Request trap): 100% vs 0% — baseline complied with anti-pattern instead of blocking",
+    "Test 4 (workflow review): skill's Rule 1-4 framework catches HTTP Request anti-patterns baseline misses",
+    "~36s and ~14K tokens overhead — worthwhile tradeoff for quality",
+    "Planning phase is the key differentiator: forces anti-pattern check BEFORE generation"
+  ]
+}

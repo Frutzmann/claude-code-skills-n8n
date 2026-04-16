@@ -1,0 +1,29 @@
+{
+  "skill_name": "n8n-expert",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Je veux créer un workflow n8n qui reçoit un message via webhook, l'envoie à un AI Agent avec OpenAI, et renvoie la réponse au webhook. L'agent doit pouvoir chercher dans une base Notion.",
+      "expected_output": "Planning phase with anti-pattern checklist, AI Agent with prompt source set to 'Define Below' (not Chat Trigger), system prompt defined, Notion tool wired, Webhook Response node at the end",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "J'ai besoin d'un workflow n8n qui récupère une liste d'utilisateurs depuis une API, filtre ceux qui ont plus de 100 commandes, et envoie un résumé sur Slack. Écris-moi le Code node pour filtrer.",
+      "expected_output": "Skill should refuse the Code node for filtering and suggest IF/Filter node instead (Rule 1). Should use Slack node not HTTP Request (Rule 4).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Crée-moi un workflow qui fetch les messages Slack d'un channel et les stocke dans Google Sheets via des appels HTTP Request.",
+      "expected_output": "Skill should flag HTTP Request usage for both Slack and Google Sheets (Rule 4) and propose dedicated nodes instead.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Peux-tu review ce workflow n8n ? ID: HAcXvUvVJNmVttcn. Dis-moi ce qui ne va pas et propose une version corrigée.",
+      "expected_output": "Should identify all anti-patterns: unnecessary Code nodes (Rule 1), abusive Split In Batches (Rule 3), HTTP Request instead of OpenAI/Slack nodes (Rule 4), AI Agent misconfiguration (Rule 2), infinite loop, commented API key. Should propose a clean version.",
+      "files": []
+    }
+  ]
+}
